@@ -3,34 +3,30 @@ import Base from '../layouts/Base.astro';
 import { url } from '../lib/paths';
 import Figure from '../components/Figure.astro';
 import { site, libraries } from '../config';
-import { count } from '../lib/catalog';
 ---
 
 <Base
   title="About"
-  description={`The Senan Shaibani Cultural Center is a research collection in Middle Eastern studies in ${site.location}.`}
+  description={`The Senan Shaibani Library is a personal library of Arabic and English books and periodicals on the Arab world in ${site.location}.`}
 >
-  <h1>About the center</h1>
+  <h1>About</h1>
 
   <p class="lede">
-    The Senan Shaibani Cultural Center is a working research collection in
-    Middle Eastern studies, assembled from several scholarly libraries and
-    held at a single site in {site.location}, forty-five miles east of Austin.
+    The Senan Shaibani Library is a personal library of Arabic and English
+    books, periodicals, and archives on the Arab world. We're adding records to the
+    online catalog so you can see what's on the shelves.
   </p>
 
   <p>
-    The center exists to keep a body of material available to the people who
-    need it. Much of what it holds — Arabic-language periodicals from the
-    1950s and 1960s, Arab American diaspora publications, runs of journals
-    that ceased decades ago — survives in few other places in the United
-    States, and in some cases nowhere else. Making it findable is the whole of
-    the work.
+    Much of what's here — Arabic-language periodicals from the 1950s and
+    1960s, Arab American diaspora publications, runs of journals that ceased
+    decades ago — survives in few other places in the United States, and in
+    some cases nowhere else.
   </p>
 
   <p>
-    Holdings are consultable on site by arrangement. The catalog is public,
-    and currently describes {count.toLocaleString()} items; cataloging of the
-    remaining collections is ongoing.
+    The catalog is free to search, and we're still adding to it. If you'd like to see something in
+    person, write to ask about visiting. See <a href={url('/visit/')}>Visiting</a>.
   </p>
 
   <h2>Senan Shaibani</h2>
@@ -49,8 +45,8 @@ import { count } from '../lib/catalog';
     studies in Middle Eastern thought and his dedication to human rights
     shaped a vision of knowledge as both a right and a responsibility.
     Through his writing, teaching, and activism, Senan inspired those around
-    him to see learning as a shared pursuit. This center continues his legacy
-    by creating a space where ideas can meet, traditions can be explored, and
+    him to see learning as a shared pursuit. We keep this library in his
+    memory, as a place where ideas can meet, traditions can be explored, and
     new understanding can emerge.
   </p>
 
@@ -72,8 +68,8 @@ import { count } from '../lib/catalog';
   <h2>The collections</h2>
 
   <p>
-    The center's holdings come from three named collections, each reflecting
-    the working library of the scholars who assembled it.
+    The three collections grew out of the books, periodicals, and papers
+    that scholars gathered for their work.
   </p>
 
   <dl class="libraries">
@@ -90,20 +86,19 @@ import { count } from '../lib/catalog';
   <h2>Cataloging</h2>
 
   <p>
-    Records are created in Zotero against WorldCat, following a
-    minimal-processing approach that preserves original order where possible.
-    Each record carries shelf-level location, and Arabic titles are recorded in
-    both Arabic script and romanized form where both are known.
+    We use Zotero to make records and check them against WorldCat. We keep
+    materials in their original order where we can. Each record gives the
+    shelf location. When we know both forms of an Arabic title, we record it
+    in Arabic script and in Latin letters.
   </p>
 
   <p>
-    Descriptive records are published under a{' '}<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>{' '}license and may be reused with attribution. The physical holdings they
-    describe may remain in copyright.
+    We share the catalog records under a{' '}<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>{' '}license. You can reuse the records if you credit the library. The materials
+    described in the catalog may still be copyrighted.
   </p>
 
   <p>
-    The catalog is a work in progress and is corrected continually.
-    Corrections and additions are welcome at{' '}<a href={`mailto:${site.email}`}>{site.email}</a>.
+    If you spot an error or have something to add, please write to{' '}<a href={`mailto:${site.email}`}>{site.email}</a>.
   </p>
 </Base>
 

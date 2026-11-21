@@ -3,10 +3,10 @@ title: "Collections"
 slug: "research-resources"
 legacyUrl: "https://senanshaibaniculturalcenter.org/research-resources/"
 ---
-The center's holdings comprise more than 20,000 books, journals, and
-newspapers in Arabic and English, including rare periodicals, Arab American
-diaspora publications, and archival material held in few other places in the
-United States. Items are consultable on site in Lincoln, Texas.
+The three collections bring together books, journals, newspapers, and archival
+material in Arabic and English. Among them are rare periodicals and Arab
+American diaspora publications, including material held in few other places in
+the United States.
 
-The subject guides below describe particular strengths of the collection in
-detail. For everything cataloged to date, search the catalog.
+You can browse the subject guides or search the catalog for free. If you'd
+like to see items in person, write to ask about visiting.

@@ -8,12 +8,12 @@ const posts = await getNews();
 
 <Base
   title="News"
-  description="News from the center: visits, new cataloging, and events."
+  description="Notes on what we’re cataloging and visits from scholars."
 >
   <h1>News</h1>
 
   <p class="lede">
-    News from the center, including visits, new cataloging, and events.
+    Notes on what we’re cataloging and visits from scholars.
   </p>
 
   {
@@ -58,9 +58,7 @@ const posts = await getNews();
   }
 
   .posts time {
-    font-size: 0.8rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 0.9rem;
     color: var(--ink-muted);
   }
 
@@ -78,9 +76,7 @@ const posts = await getNews();
 
   .draft {
     margin-left: 0.7rem;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 0.8rem;
     color: var(--accent);
     border: 1px solid var(--accent);
     padding: 0.1rem 0.4rem;

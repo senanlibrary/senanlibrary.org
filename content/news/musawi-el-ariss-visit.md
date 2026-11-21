@@ -1,10 +1,6 @@
 ---
-title: "Professors al-Musawi and El-Ariss visit the center"
+title: "Professors al-Musawi and El-Ariss visit the library"
 date: 2026-11-01
-summary: "Muhsin al-Musawi of Columbia and Tarek El-Ariss of Dartmouth toured the center's libraries."
+summary: "Muhsin al-Musawi of Columbia and Tarek El-Ariss of Dartmouth visited the library and looked through the collections."
 ---
-Professors Muhsin al-Musawi of Columbia University, a scholar of Arabic literature, and Tarek El-Ariss of Dartmouth College, who chairs its Middle Eastern Studies Program, visited the center and toured the libraries.
-
-![Four men seated in a wood-paneled reading room, with full bookshelves and a bronze bust behind them.](../img/musawi-el-ariss-visit.jpg)
-
-*During the visit.*
+Muhsin al-Musawi and Tarek El-Ariss visited the library and spent time with the collections. Muhsin al-Musawi is a scholar of Arabic literature at Columbia University. Tarek El-Ariss chairs the Middle Eastern Studies Program at Dartmouth College.

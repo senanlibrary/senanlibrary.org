@@ -1,22 +1,41 @@
 @import './fonts.css';
 
 /* ---------------------------------------------------------------------------
-   Senan Shaibani Cultural Center
+   Senan Shaibani Library
 
-   The reference is a university special collections reading room: paper, ink,
-   a single leather accent, and hairline rules. Restraint is the brief -- the
-   collection is the subject, not the interface.
+   A letter on good paper: one centered column, Garamond, warm off-white, a
+   single green accent, and short centered rules in place of borders.
+   Restraint is the brief -- the collection is the subject, not the
+   interface.
+--------------------------------------------------------------------------- */
+
+/* ---------------------------------------------------------------------------
+   Palette. These eight colors are the whole palette, in light and dark.
+   Use the tokens, never raw values; anything outside the CSS (favicon,
+   redirect pages, social images) copies the hex values listed here.
+
+   Token          Light     Dark      Role
+   --paper        #faf6ee   #14120e   page ground
+   --paper-sunk   #f2ece0   #1b1914   insets, image placeholders, hovers
+   --ink          #29221b   #e9e3d7   body text and headings
+   --ink-muted    #706559   #9b9382   secondary text, labels, captions
+   --rule         #dcd1bf   #33302a   hairlines and short rules
+   --rule-soft    #e9e1d3   #26241f   faint dividers inside tables
+   --accent       #2c5654   #8dbab3   the one green: links on hover, focus
+   --accent-soft  #e0eae8   #1c2625   tinted backgrounds behind the accent
+
+   Text contrast is at least 4.5:1 on both paper tones in both modes.
 --------------------------------------------------------------------------- */
 
 :root {
-  --paper: #faf8f3;
-  --paper-sunk: #f3f0e7;
-  --ink: #1a1815;
-  --ink-muted: #6b6253;
-  --rule: #ddd6c6;
-  --rule-soft: #eae4d7;
-  --accent: #7b3f2e;
-  --accent-soft: #f0e6df;
+  --paper: #faf6ee;
+  --paper-sunk: #f2ece0;
+  --ink: #29221b;
+  --ink-muted: #706559;
+  --rule: #dcd1bf;
+  --rule-soft: #e9e1d3;
+  --accent: #2c5654;
+  --accent-soft: #e0eae8;
 
   --serif: 'EB Garamond', 'Iowan Old Style', Palatino, 'Palatino Linotype', Georgia, serif;
   --arabic: 'Noto Naskh Arabic', 'Geeza Pro', 'Al Bayan', 'Times New Roman', serif;
@@ -25,7 +44,7 @@
   /* Reading measure. These pages are not continuous prose -- the subject
      guides are entry lists with labelled fields -- so they carry a slightly
      wider column than a novel would. */
-  --measure: 41rem;
+  --measure: 37rem;
   /* Guide pages pair the column with a contents rail. */
   --rail: 15rem;
   --wide: 76rem;
@@ -45,8 +64,8 @@
     --ink-muted: #9b9382;
     --rule: #33302a;
     --rule-soft: #26241f;
-    --accent: #cd9070;
-    --accent-soft: #2a221c;
+    --accent: #8dbab3;
+    --accent-soft: #1c2625;
   }
 }
 
@@ -94,7 +113,7 @@ h1,
 h2,
 h3,
 h4 {
-  font-weight: 600;
+  font-weight: 500;
   line-height: 1.2;
   text-wrap: balance;
   margin: 0 0 0.4em;
@@ -132,9 +151,14 @@ hr {
 /* --- layout --------------------------------------------------------------- */
 
 .shell {
-  width: min(100% - var(--gutter) * 2, var(--wide));
+  width: min(100% - 2.5rem, var(--measure));
   margin-inline: auto;
 }
+
+/* The catalog table and the guides' contents rail need more room than the
+   reading column. */
+main.shell:has(.rec-table) { width: min(100% - 2.5rem, 64rem); }
+main.shell:has(.guide__rail) { width: min(100% - 2.5rem, var(--measure) + var(--rail) + 4rem); }
 
 .prose {
   width: min(100%, var(--measure));
@@ -228,13 +252,12 @@ figcaption b {
   color: var(--ink);
 }
 
-/* Small caps label, used for section markers and field names. */
+/* Section markers and field names. Sentence case reads as personal; wide
+   small caps read as institutional. */
 .label {
-  font-size: 0.72rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
   color: var(--ink-muted);
-  font-feature-settings: 'kern' 1;
 }
 
 .skip {

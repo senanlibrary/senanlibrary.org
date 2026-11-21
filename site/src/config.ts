@@ -1,17 +1,15 @@
 /**
- * Institutional identity lives here, in one place.
+ * Site identity lives here, in one place.
  *
- * The center is expected to be renamed at some point (see the project's
- * naming discussion). Keeping the name, short name, and domain as single
- * values means that change is an edit here plus DNS redirects, not a sweep
- * through every template.
+ * The name, short name, and domain are single values, so changing one is an
+ * edit here plus DNS redirects, not a sweep through every template.
  */
 export const site = {
-  name: 'Senan Shaibani Cultural Center',
+  name: 'Senan Shaibani Library',
   shortName: 'Senan Shaibani',
   /** Used where "the Library" reads more naturally than the full name. */
   libraryWord: 'the Library',
-  tagline: 'A research collection in Middle Eastern studies',
+  tagline: 'A personal library of Arabic and English books and periodicals on the Arab world',
   location: 'Lincoln, Texas',
   email: 'contact@senanshaibaniculturalcenter.org',
   url: 'https://senanshaibaniculturalcenter.org',
@@ -35,19 +33,19 @@ export const guides = [
     slug: 'serials',
     title: 'Serials and periodicals',
     blurb:
-      'Journals and serial publications from the United States, Egypt, Iraq, and Palestine, several of them held nowhere else in the country.',
+      'Journals and other periodicals from the United States, Egypt, Iraq, and Palestine, several of them held nowhere else in the country.',
   },
   {
     slug: 'journalism-in-the-arab-world',
     title: 'Journalism in the Arab world',
     blurb:
-      'Arabic-language works on the history of the press, from the nineteenth-century Egyptian and Lebanese papers to the Nasser era.',
+      'Books in Arabic on the history of the press, from nineteenth-century Egyptian and Lebanese newspapers to the Nasser era.',
   },
   {
     slug: 'women-in-the-arab-world',
     title: 'Women in the Arab world',
     blurb:
-      'Writing by and about women across the region — memoir, activism, literary criticism, and social research.',
+      'Memoirs, literary criticism, and writing on activism and society by and about women across the Arab world.',
   },
 ] as const;
 
@@ -67,31 +65,40 @@ export const nav = [
   },
   { href: '/news/', label: 'News' },
   { href: '/about/', label: 'About' },
-  { href: '/visit/', label: 'Visit' },
+  { href: '/visit/', label: 'Visiting' },
 ] as const;
 
 
-/** The three physical collections held at the center. */
+/**
+ * The three named collections that make up the library.
+ *
+ * `name` is the display name. `catalogName` is how the Zotero export spells
+ * the same collection, and it is the only value used to match catalog
+ * records, so the cataloging team's data does not need to change.
+ */
 export const libraries = [
   {
     slug: 'rifat-al-said',
-    name: 'Rifʿat al-Saʿīd Library',
+    name: 'Rifʿat al-Saʿīd Collection',
+    catalogName: "Rif'at al-Sa'id Library",
     summary:
-      'Smaller in size, this library houses many of the journal collections, including a range of titles from Egypt as well as materials from the journalism collection.',
+      'This collection holds many of the library’s journal runs, including Egyptian titles, as well as books on journalism.',
     cataloged: true,
   },
   {
     slug: 'barbara-harlow',
-    name: 'Barbara Harlow Library',
+    name: 'Barbara Harlow Collection',
+    catalogName: 'Barbara Harlow Library',
     summary:
-      'The main library, in the reading room. Dedicated to the late Barbara Harlow, a pivotal scholar whose work centered on women of the region, postcolonial thinking, and human rights activism. Many of the books come from her personal collection.',
+      'Many of the books in this collection come from the personal library of the late Barbara Harlow. The collection honors her work on women in the region, postcolonial thought, and human rights activism.',
     cataloged: false,
   },
   {
     slug: 'ismail-archives',
     name: 'Dr. Tariq and Jacqueline Ismail Archives',
+    catalogName: 'Dr. Tariq and Jacqueline Ismail Archives',
     summary:
-      'Dedicated to Tariq and Jacqueline Ismail, distinguished scholars who worked out of Calgary and founded the International Journal of Contemporary Iraqi Studies. Their personal library, with an extensive archive of Middle Eastern newspapers, posters, and memorabilia.',
+      'Tariq and Jacqueline Ismail worked in Calgary and founded the International Journal of Contemporary Iraqi Studies. Their collection, the largest of the three, includes their personal library and an archive of newspapers, posters, and memorabilia from across the Arab world.',
     cataloged: false,
   },
 ] as const;

@@ -5,6 +5,7 @@ import {
   items,
   displayTitle,
   citation,
+  libraryLabel,
   isArabicDominant,
   type Item,
 } from '../../lib/catalog';
@@ -69,7 +70,7 @@ const cite = citation(item, site.name);
       }
       <div class="fields__row">
         <dt class="label">Location</dt>
-        <dd>{item.library}{item.location.display && ` — ${item.location.display}`}</dd>
+        <dd>{libraryLabel(item.library)}{item.location.display && ` — ${item.location.display}`}</dd>
       </div>
       {
         worldcat && (
@@ -100,7 +101,7 @@ const cite = citation(item, site.name);
       <h2 class="label">Cite this item</h2>
       <p class="cite__text" id="cite">{cite}</p>
       <p class="cite__note">
-        This record describes a physical holding, consultable on site. Contact{' '}<a href={`mailto:${site.email}`}>{site.email}</a>{' '}to arrange access.
+        This record describes a physical item in the library. If you'd like to see it in person, write to{' '}<a href={`mailto:${site.email}`}>{site.email}</a>{' '}to ask.
       </p>
     </section>
   </article>

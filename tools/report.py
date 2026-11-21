@@ -10,7 +10,7 @@ import os
 import sys
 from collections import Counter
 
-# The center's own estimate of total holdings, used for the coverage figure.
+# The library's own estimate of total holdings, used for the coverage figure.
 ESTIMATED_HOLDINGS = 20000
 
 

@@ -6,7 +6,7 @@ drop in a fresh export, run it, and every normalization below is re-applied.
 Nothing here edits the export in place, so catalogers' work is never
 overwritten and this script's work is never lost.
 
-Scope is deliberately minimal. Per the center's decision, the subject
+Scope is deliberately minimal. Per the library's decision, the subject
 vocabulary developed by the cataloging team is left intact -- only whitespace,
 duplicate, and encoding issues are corrected. Vocabulary changes require the
 cataloging team's agreement before they are added here.

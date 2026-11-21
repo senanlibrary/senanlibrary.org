@@ -76,18 +76,9 @@ def main():
     os.makedirs(PUBLIC, exist_ok=True)
     os.makedirs(os.path.join(CONTENT, "covers"), exist_ok=True)
 
-    # Homepage. Cropped to the left two-thirds: the windows on the right blow
-    # out and the glare was the first thing the eye landed on.
-    save(
-        wide(
-            f"{SRC}/media/as_images/IMG_4935.jpeg",
-            left=0.0, width=0.66, top=0.45, brightness=1.35, autocontrast=1,
-        ),
-        "reading-room.jpg", 2000,
-    )
-
-    # Visit.
-    save(wide(f"{SRC}/media/as_images/IMG_4959 2.jpeg"), "stone-marker.jpg", 1400)
+    # The homepage image, site/public/img/library.jpg, is a copy of the low-angle
+    # social banner (social/banner-facebook-lowangle.jpg). It is not generated
+    # here.
 
     # Women in the Arab World. The original is a stereograph -- two nearly
     # identical frames side by side -- which reads as a printing error on a

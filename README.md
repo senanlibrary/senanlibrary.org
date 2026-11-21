@@ -1,7 +1,8 @@
-# Senan Shaibani Cultural Center
+# Senan Shaibani Library
 
-The website and public catalog for the Senan Shaibani Cultural Center, a
-Middle Eastern studies research collection in Lincoln, Texas.
+The website and public catalog for the Senan Shaibani Library, a personal
+library of Arabic and English books and periodicals on the Arab world, in
+Lincoln, Texas.
 
 It is a **static site**: every page is generated ahead of time into plain HTML
 files, which are then served as-is. There is no database, no server-side code,
@@ -104,7 +105,7 @@ the markup; edit it there.
 
 ### Change the site name, navigation, or library descriptions
 
-All in `site/src/config.ts`. The institution's name is a single value, so
+All in `site/src/config.ts`. The site's name is a single value, so
 renaming it later is one edit plus a redirect, not a search across the site.
 
 ### Publish new cataloging
@@ -129,6 +130,22 @@ list in the script.
 
 It then appears on the Guides page, in the header menu, and in the footer.
 Navigation is never written by hand.
+
+### Colors
+
+The palette is fixed: eight tokens at the top of `site/src/styles/global.css`,
+each with a light and a dark value. Use the tokens in CSS rather than raw hex
+values, and don't add new colors. Anything outside the stylesheet (the
+favicon, the redirect pages, social images) copies the hex values from that
+table.
+
+| Token | Light | Role |
+|---|---|---|
+| `--paper` | `#faf6ee` | Page ground |
+| `--ink` | `#29221b` | Text and headings |
+| `--ink-muted` | `#706559` | Secondary text and labels |
+| `--rule` | `#dcd1bf` | Hairlines |
+| `--accent` | `#2c5654` | The one green |
 
 ### Change the images
 
@@ -275,7 +292,7 @@ Each stage is reversible, and mail keeps working throughout.
 #### After the cutover
 
 Forwarding is inbound only: replies will come from a personal address. To
-answer researchers as the institution, add `contact@` as a *send-as* identity
+answer researchers from the site address, add `contact@` as a *send-as* identity
 in Gmail, which needs an SMTP relay. Worth doing before the site starts
 attracting enquiries.
 

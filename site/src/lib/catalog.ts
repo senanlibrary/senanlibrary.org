@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { libraries } from '../config';
 
 export interface Location {
   display: string;
@@ -64,8 +65,8 @@ export function byId(id: string): Item | undefined {
 /**
  * A comparison key for matching names across sources.
  *
- * The catalog records the library as "Rif'at al-Sa'id Library" while the
- * site writes it "Rifʿat al-Saʿīd Library". Both are the same place, so
+ * The catalog records the collection as "Rif'at al-Sa'id Library" while the
+ * site writes it "Rifʿat al-Saʿīd Collection". Both are the same place, so
  * matching folds away diacritics, apostrophes, and spacing rather than
  * relying on the two spellings being kept in sync by hand.
  */
@@ -107,7 +108,17 @@ export function credit(item: Item): string {
 }
 
 /**
- * Chicago-ish citation for a physical holding, matching the form the center
+ * The display name for a collection as the catalog spells it. Falls back to
+ * the catalog's own spelling when no site name matches.
+ */
+export function libraryLabel(catalogName: string): string {
+  const key = nameKey(catalogName);
+  const match = libraries.find((l) => nameKey(l.catalogName) === key);
+  return match ? match.name : catalogName;
+}
+
+/**
+ * Chicago-ish citation for a physical holding, matching the form the library
  * already asks researchers to use.
  */
 export function citation(item: Item, siteName: string): string {
@@ -115,7 +126,7 @@ export function citation(item: Item, siteName: string): string {
     item.authors.join('; '),
     `"${displayTitle(item)}."`,
     item.date || 'n.d.',
-    `${siteName}, ${item.library}`,
+    `${siteName}, ${libraryLabel(item.library)}`,
     item.location.display,
   ].filter(Boolean);
   return parts.join(' ') + '.';

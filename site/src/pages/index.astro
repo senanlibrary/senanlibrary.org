@@ -2,35 +2,38 @@
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/paths';
 import Figure from '../components/Figure.astro';
-import { count } from '../lib/catalog';
 import { libraries, site, guides } from '../config';
 ---
 
 <Base
-  description={`A research collection in Middle Eastern studies in ${site.location}, holding Arabic and English books, periodicals, and archival material.`}
+  description={`A personal library of Arabic and English books and periodicals on the Arab world, in ${site.location}.`}
   wide
 >
   <section class="opening">
-    <h1>A research collection in Middle&nbsp;Eastern studies.</h1>
+    <h1 class="visually-hidden">{site.name}</h1>
     <p class="lede">
-      The center holds more than 20,000 books, journals, and newspapers in
-      Arabic and English — rare periodicals, Arab American diaspora
-      publications, and archival material, much of it held nowhere else in the
-      United States. Materials are consultable on site.
+      We keep a library of Arabic and English books and periodicals on the
+      Arab world, in memory of Senan Shaibani. Some of it is held nowhere else
+      in the United States, so we’ve put the catalog online.
+    </p>
+    <p>
+      The books come from several scholars’ libraries, and include rare
+      periodicals and Arab American diaspora publications. The catalog is free
+      to search. If you’d like to see something in person, write to ask about
+      visiting.
     </p>
     <p class="opening__actions">
-      <a class="action" href={url('/catalog/')}>Search the catalog</a>
-      <span class="opening__count">{count.toLocaleString()} records available</span>
+      <a class="action" href={url('/catalog/')}>Search the catalog →</a>
     </p>
   </section>
 
   <Figure
-    src={url('/img/reading-room.jpg')}
-    alt="The reading room: walls of shelved books in dark wood cases, a leather sofa and chairs on a patterned carpet, and a bronze portrait bust on an inscribed plinth at the left."
-    caption="The reading room in Lincoln, Texas."
+    src={url('/img/library.jpg')}
+    alt="A low-angle view of the library: a gray leather armchair and a dark wood table in front of floor-to-ceiling shelves of books."
+    caption="A corner of the library."
     hero
-    width={2000}
-    height={1124}
+    width={1640}
+    height={623}
     loading="eager"
   />
 
@@ -44,8 +47,8 @@ import { libraries, site, guides } from '../config';
             <p>{library.summary}</p>
             <p class="collections__status">
               {library.cataloged
-                ? 'Catalogd and searchable'
-                : 'Cataloging in progress'}
+                ? <a href={url('/catalog/')}>Browse the catalog</a>
+                : 'Not in the catalog yet'}
             </p>
           </li>
         ))
@@ -69,17 +72,19 @@ import { libraries, site, guides } from '../config';
 </Base>
 
 <style>
-  .opening {
-    width: min(100%, 46rem);
-    padding-bottom: clamp(3rem, 8vw, 5rem);
+  .opening { padding-bottom: clamp(3rem, 8vw, 5rem); }
+
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
-  .opening h1 {
-    font-size: var(--step-3);
-    margin: 0.5rem 0 1rem;
-  }
-
-  .opening .lede { color: var(--ink-muted); }
+  .opening .lede { margin: 0.5rem 0 1.2rem; }
+  .opening p:not(.lede) { color: var(--ink-muted); }
 
   .opening__actions {
     display: flex;
@@ -89,21 +94,26 @@ import { libraries, site, guides } from '../config';
     margin: 2rem 0 0;
   }
 
-  .action {
-    text-decoration: none;
-    border: 1px solid var(--rule);
-    padding: 0.6rem 1.4rem;
-    font-size: 1rem;
-  }
-
-  .action:hover { border-color: var(--accent); color: var(--accent); }
-
-  .opening__count { font-size: 0.86rem; color: var(--ink-muted); }
+  .action { text-underline-offset: 0.2em; }
 
   section + section {
-    border-top: 1px solid var(--rule);
-    padding-top: 2.5rem;
+    padding-top: 1rem;
     padding-bottom: clamp(2.5rem, 6vw, 4rem);
+  }
+
+  section + section::before {
+    content: '';
+    display: block;
+    width: 3rem;
+    height: 1px;
+    margin: 0 auto 2.5rem;
+    background: var(--rule);
+  }
+
+  section h2.label {
+    text-align: center;
+    font-size: 1.15rem;
+    color: var(--ink);
   }
 
   .collections ul,
@@ -112,16 +122,11 @@ import { libraries, site, guides } from '../config';
     margin: 1.5rem 0 0;
     padding: 0;
     display: grid;
-    gap: 2rem 3rem;
-  }
-
-  @media (min-width: 52rem) {
-    .collections ul { grid-template-columns: repeat(3, 1fr); }
-    .guides ul { grid-template-columns: repeat(3, 1fr); }
+    gap: 1.5rem;
   }
 
   .collections h3 {
-    font-size: 1.12rem;
+    font-size: 1.08rem;
     margin-bottom: 0.4rem;
   }
 
@@ -131,11 +136,7 @@ import { libraries, site, guides } from '../config';
     color: var(--ink-muted);
   }
 
-  .collections__status {
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
+  .collections__status { font-size: 0.9rem; }
 
   .guides li { display: grid; gap: 0.3rem; }
   .guides a { font-size: 1.06rem; text-decoration: none; }

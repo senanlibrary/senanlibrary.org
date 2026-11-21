@@ -5,11 +5,11 @@
     dark mode so it does not sit in a bright square on a dark tab strip.
   -->
   <style>
-    .ground { fill: #faf8f3; }
-    .letter { fill: #7b3f2e; }
+    .ground { fill: #faf6ee; }
+    .letter { fill: #2c5654; }
     @media (prefers-color-scheme: dark) {
       .ground { fill: #14120e; }
-      .letter { fill: #cd9070; }
+      .letter { fill: #8dbab3; }
     }
   </style>
   <rect class="ground" width="32" height="32" />

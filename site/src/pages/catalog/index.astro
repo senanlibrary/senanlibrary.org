@@ -5,7 +5,6 @@ import { count, filterFacets, items, facets } from '../../lib/catalog';
 import { libraries } from '../../config';
 
 const cataloged = libraries.filter((l) => l.cataloged);
-const pending = libraries.filter((l) => !l.cataloged);
 // A no-JS fallback: enough of the collection to be useful and indexable,
 // with every record reachable by its own permanent page.
 const fallback = items.slice(0, 50);
@@ -14,21 +13,15 @@ const libraryFacet = facets.libraries ?? [];
 
 <Base
   title="Catalog"
-  description={`Search ${count} cataloged holdings of the Senan Shaibani Cultural Center by title, author, subject, or OCLC number, in Arabic or in transliteration.`}
+  description="Search the Senan Shaibani Library catalog in Arabic or in transliteration."
   wide
 >
   <div class="intro">
     <h1>Catalog</h1>
-    <p class="lede">
-      {count.toLocaleString()} cataloged holdings, searchable by title, author,
-      publisher, subject, or OCLC number.
-    </p>
     <p class="note">
-      Arabic and romanized forms are indexed together, so <em>sahafah</em> and
-      {' '}<span lang="ar">صحافة</span>{' '}return the same records. Currently
-      reflects the {cataloged.map((l) => l.name).join(', ')}; the
-      {' '}{pending.map((l) => l.name).join(' and the ')} are still being
-      cataloged.
+      Search in Arabic or in transliteration. <em>Sahafah</em> and
+      {' '}<span lang="ar">صحافة</span>{' '}find the same books. So far the
+      catalog covers the {cataloged.map((l) => l.name).join(', ')}.
     </p>
   </div>
 
@@ -419,9 +412,7 @@ const libraryFacet = facets.libraries ?? [];
   .rec-row--head {
     border-bottom: 1px solid var(--ink);
     padding-bottom: 0.5rem;
-    font-size: 0.72rem;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    font-size: 0.88rem;
     color: var(--ink-muted);
   }
 
@@ -462,9 +453,7 @@ const libraryFacet = facets.libraries ?? [];
      own label there instead. */
   .rec-cell__label {
     display: none;
-    font-size: 0.7rem;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    font-size: 0.85rem;
     margin-right: 0.5rem;
     opacity: 0.75;
   }

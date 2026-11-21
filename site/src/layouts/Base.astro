@@ -3,7 +3,7 @@ import '../styles/global.css';
 import { url } from '../lib/paths';
 // ?url gives the hashed, base-correct path Vite emits for this font.
 import ebGaramondRegular from '../fonts/ebgaramond-latin-400-normal.woff2?url';
-import { site, nav, guides } from '../config';
+import { site, nav } from '../config';
 
 interface Props {
   title?: string;
@@ -103,108 +103,113 @@ const path = Astro.url.pathname;
 
     <footer class="footer">
       <div class="shell footer__inner">
-        <div>
-          <p class="footer__name">{site.name}</p>
-          <p class="footer__meta">{site.location}</p>
-          <p class="footer__meta">
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-          </p>
-        </div>
-
-        <nav class="footer__nav" aria-label="Footer">
-          <h2 class="label">Browse</h2>
-          <ul>
-            {nav.map((item) => (
-              <li>
-                <a href={url(item.href)}>{item.label}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav class="footer__nav" aria-label="Subject guides">
-          <h2 class="label">Subject guides</h2>
-          <ul>
-            {guides.map((guide) => (
-              <li>
-                <a href={url(`/guides/${guide.slug}/`)}>{guide.title}</a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <div class="footer__rights">
-          <p class="footer__meta">
-            Descriptive records are shared under a{' '}<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>{' '}license. Individual holdings may remain in copyright.
-          </p>
-        </div>
+        <p class="footer__meta">{site.location}</p>
+        <p class="footer__meta">
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+        <p class="footer__meta">
+          Descriptive records are shared under a{' '}<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>{' '}license. Individual holdings may remain in copyright.
+        </p>
       </div>
     </footer>
 
     <style>
+      /* A centered letterhead: name, place, links, and a short rule. */
       .masthead {
-        border-bottom: 1px solid var(--rule);
-        padding: 1.6rem 0;
-        margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+        padding: 4.5rem 0 0;
+        margin-bottom: 4.5rem;
+        text-align: center;
       }
 
       .masthead__inner {
         display: flex;
-        flex-wrap: wrap;
-        gap: 1rem 2rem;
-        align-items: baseline;
-        justify-content: space-between;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.1rem;
+      }
+
+      .masthead__inner::after {
+        content: '';
+        width: 3rem;
+        height: 1px;
+        margin-top: 0.4rem;
+        background: var(--ink-muted);
       }
 
       .masthead__mark {
         text-decoration: none;
         display: grid;
+        justify-items: center;
         gap: 0.15rem;
       }
 
       .masthead__name {
-        font-size: 1.22rem;
-        letter-spacing: 0.005em;
+        font-size: 1.85rem;
+        letter-spacing: 0.01em;
       }
 
       .masthead__sub {
-        font-size: 0.74rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
+        font-size: 0.9rem;
+        font-style: italic;
         color: var(--ink-muted);
       }
 
       nav ul {
         display: flex;
         flex-wrap: wrap;
-        gap: 1.6rem;
+        justify-content: center;
+        gap: 0.2rem 0;
         list-style: none;
         margin: 0;
         padding: 0;
-        font-size: 0.98rem;
+        font-size: 0.95rem;
+      }
+
+      .nav > li + li::before {
+        content: '·';
+        margin: 0 0.7rem;
+        color: var(--ink-muted);
       }
 
       nav a {
         text-decoration: none;
-        padding-bottom: 2px;
-        border-bottom: 1px solid transparent;
+        color: var(--ink-muted);
       }
 
-      nav a:hover { border-bottom-color: var(--accent); color: var(--accent); }
-      nav a[aria-current='page'] { border-bottom-color: var(--ink); }
+      nav a:hover { color: var(--accent); }
+
+      nav a[aria-current='page'] {
+        color: var(--ink);
+        text-decoration: underline;
+        text-underline-offset: 0.3em;
+      }
+
+      /* Dots would start a wrapped line on phones, so spacing replaces them. */
+      @media (max-width: 40rem) {
+        nav ul { gap: 0.3rem 1.1rem; }
+        .nav > li + li::before { content: none; }
+      }
 
       main { padding-bottom: clamp(4rem, 10vw, 7rem); }
 
       .footer {
-        border-top: 1px solid var(--rule);
-        padding: 2.5rem 0 3.5rem;
-        background: var(--paper-sunk);
+        padding: 2rem 0 3rem;
+        text-align: center;
+      }
+
+      .footer::before {
+        content: '';
+        display: block;
+        width: 3rem;
+        height: 1px;
+        margin: 0 auto 2rem;
+        background: var(--rule);
       }
 
       .footer__inner {
         display: grid;
-        gap: 1.6rem;
-        grid-template-columns: 1fr;
+        justify-items: center;
+        gap: 0.3rem;
       }
 
 
@@ -247,6 +252,7 @@ const path = Astro.url.pathname;
         background: var(--paper);
         border: 1px solid var(--rule);
         box-shadow: 0 6px 24px rgb(0 0 0 / 0.08);
+        text-align: left;
       }
 
       /* The menu is offset below the link for breathing room, which leaves a
@@ -271,29 +277,8 @@ const path = Astro.url.pathname;
 
       .nav__menu a:hover { background: var(--paper-sunk); color: var(--accent); }
 
-      @media (min-width: 46rem) {
-        .footer__inner {
-          grid-template-columns: minmax(0, 1.1fr) auto auto minmax(0, 1fr);
-          gap: 2.5rem;
-        }
-      }
-
-      .footer__nav ul {
-        list-style: none;
-        margin: 0.6rem 0 0;
-        padding: 0;
-        display: grid;
-        gap: 0.35rem;
-      }
-
-      .footer__nav a { font-size: 0.9rem; text-decoration: none; }
-      .footer__nav a:hover { color: var(--accent); }
-      .footer__nav h2 { margin: 0; font-weight: inherit; }
-
-      .footer p { margin: 0 0 0.3rem; }
-      .footer__name { font-size: 1.02rem; }
+      .footer p { margin: 0; }
       .footer__meta { font-size: 0.88rem; color: var(--ink-muted); }
-      .footer__rights { font-size: 0.88rem; }
     </style>
 
     <script>
