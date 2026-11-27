@@ -72,9 +72,11 @@ Inside `site/src/`:
 
 | Path | What it is |
 |---|---|
-| `config.ts` | Site name, navigation, the three libraries, the guide list. Start here |
+| `config.ts` | Site name, navigation, social links, the three collections, the guide list. Start here |
 | `pages/` | One file per URL. `catalog/[id].astro` generates a page per record |
-| `layouts/Base.astro` | The shell every page sits in: masthead, nav, footer |
+| `layouts/Base.astro` | The shell every page sits in: masthead, nav, phone menu, footer |
+| `lib/social-icons.ts` | Footer icons for Instagram, Facebook, and Bluesky (Simple Icons, CC0) |
+| `pages/_news/` | The News section, hidden. The underscore keeps Astro from building it |
 | `components/Figure.astro` | Images with captions |
 | `lib/catalog.ts` | Reads `catalog.json` and exposes it to pages |
 | `styles/global.css` | Colors, type, spacing. All design tokens are at the top |
@@ -103,10 +105,34 @@ Pages that are mostly structure rather than prose — the homepage, About,
 Visit — are Astro components in `site/src/pages/`. The text sits directly in
 the markup; edit it there.
 
-### Change the site name, navigation, or library descriptions
+### Change the site name, navigation, social links, or collection descriptions
 
 All in `site/src/config.ts`. The site's name is a single value, so
 renaming it later is one edit plus a redirect, not a search across the site.
+The footer reads the `social` list, so a changed handle is one edit there.
+
+### Keep each fact on one page
+
+Each piece of information has one home. Other pages link to it instead of
+repeating it.
+
+| Fact | Home |
+|---|---|
+| Visiting terms and how to ask | Visiting |
+| Collection descriptions | Collections (Home repeats them on purpose) |
+| Guide descriptions | Guides (Home repeats them on purpose) |
+| Cataloging method, citation format, corrections | About |
+| License for the records | Footer |
+
+### Bring back News
+
+1. Rename `site/src/pages/_news/` to `site/src/pages/news/`
+2. Add `{ href: '/news/', label: 'News' }` to `nav` in `config.ts`
+3. Delete the `/news/` lines from `site/src/redirects.txt`, and point the
+   `/updates/` lines back at `/news/`
+
+The posts in `content/news/` and the web editor's News collection were never
+removed.
 
 ### Publish new cataloging
 
@@ -351,6 +377,11 @@ Markdown images as `../img/cover.jpg`, not `/img/cover.jpg`. Raw `<img>` tags
 in Markdown are passed through untouched and their files are never emitted at
 all — use Markdown image syntax so Astro processes them.
 
+**Scoped styles add specificity.** Astro scopes component CSS by adding an
+attribute to every selector part, so `nav ul` becomes as strong as a class
+plus an element. A plain `.nav__menu` rule can lose to it. The phone menu
+writes its rules as `.nav .nav__menu` for this reason.
+
 **Arabic is decided by dominance, not presence.** A value is typeset
 right-to-left only when Arabic outweighs Latin in it. Names like
 `Ghazālī/غزالي, ʿAbd al-Munʿim` are mixed, and marking the whole string as
@@ -372,7 +403,7 @@ reader typing `صحافة` reach the same records. The romanization behind that
 bridge is approximate, exists only in the search index, and is never
 displayed or written back to Zotero.
 
-Coverage is **890 records**, all from the Rifʿat al-Saʿīd Library, against an
+Coverage is **890 records**, all from the Rifʿat al-Saʿīd Collection, against an
 estimated 10,000+ item holding. Subject vocabulary is left exactly as
 cataloged. Any future vocabulary changes should be agreed with the cataloging
 team before they are added to the build script.
