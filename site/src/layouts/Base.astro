@@ -465,8 +465,8 @@ const path = Astro.url.pathname;
 
         .nav__toggle { display: none; }
 
-        .nav__menu,
-        .nav__menu[hidden] {
+        .nav .nav__menu,
+        .nav .nav__menu[hidden] {
           position: static;
           display: grid;
           min-width: 0;
@@ -552,11 +552,17 @@ const path = Astro.url.pathname;
           closeTimer = window.setTimeout(() => setOpen(false), 220);
         };
 
+        // Phones list the guides inline, so hover does nothing there.
+        const isPhone = matchMedia('(max-width: 40rem)');
+
         item!.addEventListener('mouseenter', () => {
+          if (isPhone.matches) return;
           cancelClose();
           setOpen(true);
         });
-        item!.addEventListener('mouseleave', closeSoon);
+        item!.addEventListener('mouseleave', () => {
+          if (!isPhone.matches) closeSoon();
+        });
         // A click on the toggle should hold the menu open regardless.
         toggle.addEventListener('click', cancelClose);
 
