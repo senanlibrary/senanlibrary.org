@@ -25,7 +25,7 @@ export const site = {
 /** Social profiles, linked in the footer. */
 export const social = [
   { label: 'Instagram', icon: 'instagram', href: 'https://www.instagram.com/senanlibrary/' },
-  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/senanlibrary' },
+  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/senanlibrarytx' },
   { label: 'Bluesky', icon: 'bluesky', href: 'https://bsky.app/profile/senanlibrary.org' },
 ] as const;
 
