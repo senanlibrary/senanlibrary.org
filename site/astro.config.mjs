@@ -20,7 +20,7 @@ const redirectPaths = new Set(readRedirects().map((r) => r.from));
  * moves and a custom domain is attached, delete them from the workflow and
  * everything returns to root without touching a line of site code.
  */
-const site = process.env.SITE_URL ?? 'https://senanshaibaniculturalcenter.org';
+const site = process.env.SITE_URL ?? 'https://senanlibrary.org';
 const base = process.env.BASE_PATH ?? '/';
 
 export default defineConfig({

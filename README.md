@@ -186,7 +186,7 @@ That is the default everywhere: local development, `npm run build`, and the
 eventual production site all need no configuration.
 
 GitHub project Pages is the exception. It serves from a subdirectory named
-after the repository — `/senanshaibaniculturalcenter.com/` — so every internal
+after the repository — `/senanlibrary.org/` — so every internal
 link has to carry that prefix or it resolves against the organization root and
 404s. Two environment variables handle this, and they are set **only** in the
 deploy workflow:
@@ -200,7 +200,7 @@ To build the subpath version locally, exactly as the workflow does:
 
 ```bash
 cd site
-BASE_PATH=/senanshaibaniculturalcenter.com/ \
+BASE_PATH=/senanlibrary.org/ \
 SITE_URL=https://senanlibrary.github.io npm run build
 ```
 
@@ -228,73 +228,69 @@ Editors then sign in at `/admin/`. Every save is a git commit, so changes are
 attributable and revertible, and the content stays plain Markdown if the
 editor is ever removed.
 
-### DNS and email cutover
+### Domains and email
 
-**The site is on GitHub Pages. The domain, DNS, and mailbox are still at
-WordPress.com.** These are four separate things and they move independently.
+`senanlibrary.org` is the canonical address. GitHub Pages serves one
+custom domain per repository, so every other domain redirects at its DNS host.
 
-| Thing | Where it is | Where it is going |
-|---|---|---|
-| Registration (`.org`, `.com`) | Automattic, expires Oct 2027 | Stays for now |
-| DNS | `ns1–3.wordpress.com` | Cloudflare |
-| Web hosting | WordPress.com | GitHub Pages |
-| Email | Titan, billed via WordPress.com | Cloudflare Email Routing |
+| Domain | Registrar | DNS | Role |
+|---|---|---|---|
+| `senanlibrary.org` | Cloudflare | Cloudflare | Served by GitHub Pages (`site/public/CNAME`) |
+| `senanlibrary.com` | Cloudflare | Cloudflare | Redirect to `senanlibrary.org`, path kept |
+| `senanshaibanilibrary.org` | Cloudflare | Cloudflare | Redirect to `senanlibrary.org`, path kept |
+| `senanshaibanilibrary.com` | Cloudflare | Cloudflare | Redirect to `senanlibrary.org`, path kept |
+| `senanshaibaniculturalcenter.org` | Automattic, to Oct 2027 | Cloudflare | Redirect to `senanlibrary.org`, path kept |
+| `senanshaibaniculturalcenter.com` | Automattic, to Oct 2027 | WordPress.com | Redirect to the old `.org` |
 
-`senanshaibaniculturalcenter.org` is canonical. `.com` has no mail records and
-only redirects.
+#### Records on `senanlibrary.org`
 
-**`contact@senanshaibaniculturalcenter.org` is printed on the site and in
-every suggested citation. Cancelling the WordPress.com plan takes the Titan
-mailbox with it.** Email must be working somewhere else *before* that plan is
-cancelled — not the same day, and not on trust.
-
-#### The full record set, as it stands today
-
-Everything below must exist at the new DNS host before the nameservers are
-switched. The DKIM key in particular is easy to lose and silently breaks
-mail signing.
+Set these to **DNS only** (grey cloud), so GitHub can issue the TLS
+certificate. A proxied record makes Cloudflare answer with error 522.
 
 ```
-A     @      185.199.108.153     ) GitHub Pages
-A     @      185.199.109.153     )
-A     @      185.199.110.153     )
-A     @      185.199.111.153     )
+A     @      185.199.108.153
+A     @      185.199.109.153
+A     @      185.199.110.153
+A     @      185.199.111.153
 CNAME www    senanlibrary.github.io
-MX    @      10 mx1.titan.email
-MX    @      20 mx2.titan.email
-TXT   @      "v=spf1 include:spf.titan.email include:_spf.wpcloud.com ~all"
-TXT   _dmarc "v=DMARC1;p=none;sp=none;adkim=r;aspf=r;pct=100"
-TXT   titan1._domainkey  "v=DKIM1; k=rsa; p=MIGfMA0GCSqGSIb3DQEBAQUAA4GNADCBiQKBgQDIbtnNeSgdpDyLZVFtN8/mLC7yJBr+AxsSL620m/UGAJG6lhnthdOR6TAD5+oS27lQOQYSDfMmscONQdTDLltWigb8htIcjXHO3TuHOER1QaNm98Gf+iVLIOT+MB8N2KcCtW8cKMjfxV32WiplGzVJ2aGGtynMifIjO0VDr97yWQIDAQAB"
 ```
 
-Set the GitHub records to **DNS-only** (grey cloud) in Cloudflare, so GitHub
-can issue the TLS certificate.
+Email Routing adds its own MX and TXT records. Leave those as Cloudflare
+creates them.
 
-#### Order of operations
+#### Redirect domains
 
-Each stage is reversible, and mail keeps working throughout.
+Each redirect domain is a Cloudflare zone with a placeholder record and one
+redirect rule. The placeholder must be **proxied** (orange cloud), because the
+rule runs at Cloudflare and nothing sits behind it.
 
-1. **Add the zone to Cloudflare** and enter every record above. Change nothing
-   at WordPress.com yet.
-2. **Merge the `domain-cutover` branch.** It adds `site/public/CNAME` and
-   removes the `BASE_PATH` block, so the site builds for the root. Do this
-   *before* the nameserver switch: the `github.io` address will break, but the
-   live domain is still served by WordPress and nobody sees it.
-3. **Switch the nameservers** at WordPress.com to the two Cloudflare gives
-   you. Propagation is usually minutes.
-4. **Verify the site** on the real domain, and **send a test email** to
-   `contact@` to confirm Titan is still receiving.
-5. **Enable Cloudflare Email Routing** for `contact@`, forwarding to a real
-   inbox. This replaces the Titan MX records. Send another test and confirm it
-   arrives before going further.
-6. **Only then cancel the WordPress.com plan.** Keep the domain registration.
+```
+A     @      192.0.2.1     proxied
+A     www    192.0.2.1     proxied
+```
 
-#### After the cutover
+Rules → Redirect Rules → Create rule:
 
-Forwarding is inbound only: replies will come from a personal address. To
-answer researchers from the site address, add `contact@` as a *send-as* identity
-in Gmail, which needs an SMTP relay. Worth doing before the site starts
-attracting enquiries.
+- **When:** all incoming requests
+- **Then:** dynamic redirect to
+  `concat("https://senanlibrary.org", http.request.uri.path)`
+- **Status:** 301, preserve query string
+
+The old site published every URL on `senanshaibaniculturalcenter.org`, so that
+zone's rule keeps old links, citations, and search results working.
+
+#### Email
+
+`contact@senanlibrary.org` is printed on the site and in every
+suggested citation. Cloudflare Email Routing forwards it to a personal inbox.
+Forwarding is inbound only, so replies come from the personal address unless
+`contact@` is added as a *send-as* identity in Gmail through an SMTP relay.
+
+`contact@senanshaibaniculturalcenter.org` still runs on Titan, billed through
+WordPress.com. Cancelling that plan takes the mailbox with it. Before
+cancelling, turn on Email Routing for the old `.org` and confirm a test message
+arrives. Then delete the Titan MX, SPF, and DKIM records and keep the
+registration.
 
 #### Old addresses
 

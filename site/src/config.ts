@@ -11,8 +11,8 @@ export const site = {
   libraryWord: 'the Library',
   tagline: 'A personal library of Arabic and English books and periodicals on the Arab world',
   location: 'Lincoln, Texas',
-  email: 'contact@senanshaibaniculturalcenter.org',
-  url: 'https://senanshaibaniculturalcenter.org',
+  email: 'contact@senanlibrary.org',
+  url: 'https://senanlibrary.org',
   /**
    * Cloudflare Web Analytics token. Cookieless, collects no personal data,
    * and needs no consent banner. Leave empty and no script is loaded at all.
