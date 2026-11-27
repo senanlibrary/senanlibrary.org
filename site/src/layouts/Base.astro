@@ -397,7 +397,10 @@ const path = Astro.url.pathname;
           content: '';
           position: absolute;
           left: 0;
+          transition: top 0.2s ease, transform 0.2s ease;
         }
+
+        .burger__icon { transition: background-color 0.2s ease; }
 
         .burger__icon::before { top: -0.3rem; }
         .burger__icon::after { top: 0.3rem; }
@@ -412,8 +415,6 @@ const path = Astro.url.pathname;
         .burger[aria-expanded='true'] .burger__icon::before { top: 0; transform: rotate(45deg); }
         .burger[aria-expanded='true'] .burger__icon::after { top: 0; transform: rotate(-45deg); }
 
-        :global(.js) .nav:not(.nav--open) { display: none; }
-
         .nav {
           flex-direction: column;
           align-items: center;
@@ -422,8 +423,10 @@ const path = Astro.url.pathname;
           font-size: 1.05rem;
         }
 
-        /* Open, the links cover the page instead of pushing it down. */
-        .nav--open {
+        /* With JavaScript the links become an overlay that covers the page.
+           It fades and settles into place; visibility waits for the fade so
+           closing animates too, and hidden links stay out of the tab order. */
+        :global(.js) .nav {
           position: fixed;
           inset: 0;
           z-index: 50;
@@ -433,6 +436,23 @@ const path = Astro.url.pathname;
           overflow-y: auto;
           background: var(--paper);
           font-size: 1.25rem;
+          opacity: 0;
+          visibility: hidden;
+          transform: translateY(-0.75rem);
+          transition:
+            opacity 0.25s ease,
+            transform 0.25s ease,
+            visibility 0s linear 0.25s;
+        }
+
+        :global(.js) .nav.nav--open {
+          opacity: 1;
+          visibility: visible;
+          transform: none;
+          transition:
+            opacity 0.25s ease,
+            transform 0.25s ease,
+            visibility 0s;
         }
 
         :global(html.menu-open) { overflow: hidden; }
