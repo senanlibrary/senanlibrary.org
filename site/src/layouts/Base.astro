@@ -4,6 +4,7 @@ import { url } from '../lib/paths';
 // ?url gives the hashed, base-correct path Vite emits for this font.
 import ebGaramondRegular from '../fonts/ebgaramond-latin-400-normal.woff2?url';
 import { site, nav, social } from '../config';
+import { socialIcons } from '../lib/social-icons';
 
 interface Props {
   title?: string;
@@ -69,7 +70,8 @@ const path = Astro.url.pathname;
             aria-controls="primary-nav"
           >
             <span class="burger__icon" aria-hidden="true"></span>
-            Menu
+            <span class="burger__open">Menu</span>
+            <span class="burger__close">Close</span>
           </button>
           <ul class="nav" id="primary-nav">
             {
@@ -117,16 +119,26 @@ const path = Astro.url.pathname;
 
     <footer class="footer">
       <div class="shell footer__inner">
-        <p class="footer__meta">{site.location}</p>
+        <a class="footer__name" href={url('/')}>{site.name}</a>
         <p class="footer__meta">
-          <a href={`mailto:${site.email}`}>{site.email}</a>
+          {site.location} ·{' '}<a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
-        <ul class="social" aria-label="Social media">
-          {social.map((s) => (
-            <li><a href={s.href} rel="me noopener">{s.label}</a></li>
+        <ul class="footer__nav" aria-label="Site">
+          {nav.map((item) => (
+            <li><a href={url(item.href)}>{item.label}</a></li>
           ))}
         </ul>
-        <p class="footer__meta">
+        <ul class="social" aria-label="Social media">
+          {social.map((s) => (
+            <li>
+              <a href={s.href} rel="me noopener">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={socialIcons[s.icon]} /></svg>
+                <span class="social__label">{s.label}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+        <p class="footer__meta footer__license">
           Descriptive records are shared under a{' '}<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>{' '}license. Individual holdings may remain in copyright.
         </p>
       </div>
@@ -224,8 +236,29 @@ const path = Astro.url.pathname;
       .footer__inner {
         display: grid;
         justify-items: center;
-        gap: 0.3rem;
+        gap: 0.45rem;
       }
+
+      .footer__name {
+        font-size: 1.15rem;
+        text-decoration: none;
+      }
+
+      .footer__nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.2rem 1.1rem;
+        list-style: none;
+        margin: 0.3rem 0 0;
+        padding: 0;
+        font-size: 0.92rem;
+      }
+
+      .footer__nav a { color: var(--ink-muted); text-decoration: none; }
+      .footer__nav a:hover { color: var(--accent); }
+
+      .footer__license { max-width: 30rem; font-size: 0.82rem; }
 
 
 
@@ -306,7 +339,9 @@ const path = Astro.url.pathname;
       }
 
       .social a {
-        display: inline-block;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
         padding: 0.3rem 0.85rem;
         font-size: 0.86rem;
         color: var(--ink-muted);
@@ -319,6 +354,13 @@ const path = Astro.url.pathname;
         color: var(--accent);
         border-color: var(--accent);
         background: var(--accent-soft);
+      }
+
+      .social svg {
+        display: block;
+        width: 0.95rem;
+        height: 0.95rem;
+        fill: currentColor;
       }
 
       /* Phones: a Menu button opens the links as a centered column, with the
@@ -360,6 +402,16 @@ const path = Astro.url.pathname;
         .burger__icon::before { top: -0.3rem; }
         .burger__icon::after { top: 0.3rem; }
 
+        .burger { position: relative; z-index: 60; }
+        .burger__close { display: none; }
+        .burger[aria-expanded='true'] .burger__open { display: none; }
+        .burger[aria-expanded='true'] .burger__close { display: inline; }
+
+        /* Open, the icon turns into a cross. */
+        .burger[aria-expanded='true'] .burger__icon { background: transparent; }
+        .burger[aria-expanded='true'] .burger__icon::before { top: 0; transform: rotate(45deg); }
+        .burger[aria-expanded='true'] .burger__icon::after { top: 0; transform: rotate(-45deg); }
+
         :global(.js) .nav:not(.nav--open) { display: none; }
 
         .nav {
@@ -369,6 +421,21 @@ const path = Astro.url.pathname;
           margin-top: 0.4rem;
           font-size: 1.05rem;
         }
+
+        /* Open, the links cover the page instead of pushing it down. */
+        .nav--open {
+          position: fixed;
+          inset: 0;
+          z-index: 50;
+          justify-content: center;
+          margin: 0;
+          padding: 5rem 1.25rem 3rem;
+          overflow-y: auto;
+          background: var(--paper);
+          font-size: 1.25rem;
+        }
+
+        :global(html.menu-open) { overflow: hidden; }
 
         .nav > li + li::before { content: none; }
 
@@ -402,10 +469,26 @@ const path = Astro.url.pathname;
       const navList = document.getElementById('primary-nav');
 
       if (burger && navList) {
-        burger.addEventListener('click', () => {
-          const open = burger.getAttribute('aria-expanded') !== 'true';
+        const setMenu = (open: boolean) => {
           burger.setAttribute('aria-expanded', String(open));
           navList.classList.toggle('nav--open', open);
+          document.documentElement.classList.toggle('menu-open', open);
+        };
+
+        burger.addEventListener('click', () => {
+          setMenu(burger.getAttribute('aria-expanded') !== 'true');
+        });
+
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') {
+            setMenu(false);
+            burger.focus();
+          }
+        });
+
+        // Widening past phone size hides the button, so the menu must not stay locked open.
+        matchMedia('(min-width: 40.0625rem)').addEventListener('change', (e) => {
+          if (e.matches) setMenu(false);
         });
       }
     </script>

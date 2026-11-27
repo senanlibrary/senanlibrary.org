@@ -42,6 +42,7 @@ import { libraries, site, guides } from '../config';
         libraries.map((library) => (
           <li>
             <a href={url(`/collections/#${library.slug}`)}>{library.name}</a>
+            <p>{library.summary}</p>
           </li>
         ))
       }
@@ -55,6 +56,7 @@ import { libraries, site, guides } from '../config';
         guides.map((guide) => (
           <li>
             <a href={url(`/guides/${guide.slug}/`)}>{guide.title}</a>
+            <p>{guide.blurb}</p>
           </li>
         ))
       }
@@ -94,9 +96,11 @@ import { libraries, site, guides } from '../config';
     margin: 0;
     padding: 0;
     display: grid;
-    gap: 0.5rem;
+    gap: 1.25rem;
   }
 
-  .links a { font-size: 1.06rem; text-decoration: none; }
+  .links li { display: grid; gap: 0.25rem; }
+  .links a { font-size: 1.08rem; text-decoration: none; }
   .links a:hover { color: var(--accent); }
+  .links p { margin: 0; font-size: 0.95rem; color: var(--ink-muted); }
 </style>
