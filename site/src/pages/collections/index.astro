@@ -11,92 +11,40 @@ const { Content } = intro ? await render(intro) : { Content: null };
 
 <Base
   title="Collections"
-  description="Explore the three collections and subject guides at the Senan Shaibani Library."
-  wide
+  description="The three collections that make up the Senan Shaibani Library."
 >
-  <div class="head">
-    <h1>Collections</h1>
-    <div class="prose">{Content && <Content />}</div>
-  </div>
+  <h1>Collections</h1>
+  {Content && <Content />}
 
-
-  <section aria-labelledby="libraries">
-    <h2 id="libraries">The three collections</h2>
-    <ul class="libraries">
-      {
-        libraries.map((library) => (
-          <li>
-            <h3>{library.name}</h3>
-            <p>{library.summary}</p>
-            <p class="status">
-              {library.cataloged ? (
-                <a href={url('/catalog/')}>Browse the catalog</a>
-              ) : (
-                'Not in the catalog yet'
-              )}
-            </p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
-
-  <section aria-labelledby="access">
-    <h2 id="access">Access</h2>
-    <p class="section-note">
-      You can search the catalog for free. In-person access is also free, by
-      invitation for individuals, and students at nearby universities are
-      welcome. To ask about a visit, see <a href={url('/visit/')}>Visiting</a>.
-      Please cite the library if you use its materials.
-    </p>
-  </section>
-
-  <section aria-labelledby="guides">
-    <h2 id="guides">Guides</h2>
-    <p class="section-note">
-      See selected titles by subject and find out where they sit on the shelf.
-      <a href={url('/guides/')}>Browse all guides</a>.
-    </p>
-  </section>
+  <ul class="libraries">
+    {
+      libraries.map((library) => (
+        <li id={library.slug}>
+          <h2 class="item-title">{library.name}</h2>
+          <p>{library.summary}</p>
+          <p class="status">
+            {library.cataloged ? (
+              <a href={url('/catalog/')}>Browse the catalog</a>
+            ) : (
+              'Not in the catalog yet'
+            )}
+          </p>
+        </li>
+      ))
+    }
+  </ul>
 </Base>
 
 <style>
-  .head { width: min(100%, var(--measure)); }
-  .head h1 { margin-bottom: 1.2rem; }
-
-  section { margin-top: 3.5rem; }
-
-  section::before {
-    content: '';
-    display: block;
-    width: 3rem;
-    height: 1px;
-    margin: 0 auto 2.5rem;
-    background: var(--rule);
-  }
-
-  section h2 {
-    font-size: var(--step-1);
-    margin-bottom: 0.8rem;
-  }
-
-  .section-note {
-    color: var(--ink-muted);
-    max-width: var(--measure);
-    font-size: 0.95rem;
-  }
-
-  ul { list-style: none; margin: 1.8rem 0 0; padding: 0; }
-
   .libraries {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
     display: grid;
-    gap: 1.5rem;
+    gap: 2rem;
   }
 
-  .libraries h3 { font-size: 1.1rem; margin-bottom: 0.35rem; }
-  .libraries p { margin: 0 0 0.6rem; font-size: 0.95rem; color: var(--ink-muted); }
-
-  .status { font-size: 0.9rem !important; }
-
-  .status a { text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent); }
+  .libraries li { scroll-margin-top: 2rem; }
+  .libraries p { margin: 0 0 0.5rem; color: var(--ink-muted); }
+  .status { font-size: 0.9rem; }
 </style>

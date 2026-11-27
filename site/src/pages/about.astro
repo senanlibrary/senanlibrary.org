@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import { url } from '../lib/paths';
 import Figure from '../components/Figure.astro';
-import { site, libraries } from '../config';
+import { site } from '../config';
 ---
 
 <Base
@@ -24,12 +24,7 @@ import { site, libraries } from '../config';
     some cases nowhere else.
   </p>
 
-  <p>
-    The catalog is free to search, and we're still adding to it. If you'd like to see something in
-    person, write to ask about visiting. See <a href={url('/visit/')}>Visiting</a>.
-  </p>
-
-  <h2>Senan Shaibani</h2>
+  <h2 class="section-title">Senan Shaibani</h2>
 
   <Figure
     src={url('/img/senan.jpg')}
@@ -65,25 +60,14 @@ import { site, libraries } from '../config';
     sentence of biography rather than as embedded video.
   -->
 
-  <h2>The collections</h2>
+  <h2 class="section-title">The collections</h2>
 
   <p>
     The three collections grew out of the books, periodicals, and papers
-    that scholars gathered for their work.
+    that scholars gathered for their work.{' '}<a href={url('/collections/')}>Collections</a>{' '}describes each one.
   </p>
 
-  <dl class="libraries">
-    {
-      libraries.map((library) => (
-        <div>
-          <dt>{library.name}</dt>
-          <dd>{library.summary}</dd>
-        </div>
-      ))
-    }
-  </dl>
-
-  <h2>Cataloging</h2>
+  <h2 class="section-title">Cataloging</h2>
 
   <p>
     We use Zotero to make records and check them against WorldCat. We keep
@@ -93,8 +77,12 @@ import { site, libraries } from '../config';
   </p>
 
   <p>
-    We share the catalog records under a{' '}<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>{' '}license. You can reuse the records if you credit the library. The materials
-    described in the catalog may still be copyrighted.
+    If you use the library's materials, please cite them. Each catalog record
+    gives a suggested citation in this form:
+  </p>
+
+  <p class="citation">
+    Creator. “Title/Description.” Date. {site.name}, Collection Name, Location.
   </p>
 
   <p>
@@ -103,10 +91,10 @@ import { site, libraries } from '../config';
 </Base>
 
 <style>
-  h2 { margin-top: 2.5em; }
-
-  .libraries { margin: 1.5rem 0 0; }
-  .libraries div + div { margin-top: 1.4rem; }
-  .libraries dt { font-size: 1.06rem; margin-bottom: 0.2rem; }
-  .libraries dd { margin: 0; color: var(--ink-muted); }
+  .citation {
+    font-size: 0.95rem;
+    color: var(--ink-muted);
+    border-left: 1px solid var(--rule);
+    padding-left: 1.2rem;
+  }
 </style>

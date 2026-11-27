@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import { url } from '../lib/paths';
 import { site } from '../config';
 ---
 
@@ -15,47 +14,10 @@ import { site } from '../config';
     no set hours and don't lend materials.
   </p>
 
-  <h2>Asking to visit</h2>
-
   <p>
-    Write to <a href={`mailto:${site.email}`}>{site.email}</a> and tell us
-    what you'd like to see and roughly when you'd like to come. If you've
-    found the items in the catalog, send us the links so we can set them
-    aside for you.
-  </p>
-
-  <h2>Location</h2>
-
-  <p>
-    {site.location}
-  </p>
-
-
-  <h2>Citing the collections</h2>
-
-  <p>
-    Each catalog record gives a suggested citation. You can follow this format.
-  </p>
-
-  <p class="citation">
-    Creator. “Title/Description.” Date. {site.name}, Collection Name, Location.
-  </p>
-
-  <h2>Corrections</h2>
-
-  <p>
-    If you spot a mistake in a catalog record, please write to{' '}<a href={`mailto:${site.email}`}>{site.email}</a>.
+    To ask, write to{' '}<a href={`mailto:${site.email}`}>{site.email}</a>{' '}and
+    tell us what you'd like to see and roughly when you'd like to come. If
+    you've found the items in the catalog, send us the links so we can set
+    them aside for you. Students at nearby universities are welcome.
   </p>
 </Base>
-
-<style>
-  h2 { margin-top: 2.5em; }
-
-  .citation {
-    font-size: 0.95rem;
-    color: var(--ink-muted);
-    border-left: 1px solid var(--rule);
-    padding-left: 1.2rem;
-    margin-left: 0;
-  }
-</style>

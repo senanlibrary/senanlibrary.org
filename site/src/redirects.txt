@@ -15,7 +15,11 @@
 /collections/journalism-in-the-arab-world/  /guides/journalism-in-the-arab-world/      301
 /collections/women-in-the-arab-world/   /guides/women-in-the-arab-world/               301
 
-# The News section was first published as Updates.
-/updates/                                   /news/                                         301
-/updates/musawi-el-ariss-visit/             /news/musawi-el-ariss-visit/                   301
-/updates/poetic-desire-literary-thievery/   /news/poetic-desire-literary-thievery/         301
+# News is hidden (its pages live in pages/_news). Its addresses, and the
+# Updates addresses before them, lead home until it returns.
+/updates/                                   /                                              301
+/updates/musawi-el-ariss-visit/             /                                              301
+/updates/poetic-desire-literary-thievery/   /                                              301
+/news/                                      /                                              301
+/news/musawi-el-ariss-visit/                /                                              301
+/news/poetic-desire-literary-thievery/      /                                              301

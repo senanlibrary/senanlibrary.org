@@ -164,13 +164,13 @@ main.shell:has(.guide__rail) { width: min(100% - 2.5rem, var(--measure) + var(--
   width: min(100%, var(--measure));
 }
 
-.prose h2 { margin-top: 2.4em; }
-.prose h3 { margin-top: 2em; }
+.prose h2 { margin-top: 2em; }
+.prose h3 { margin-top: 1.75em; }
 
 /* Images carried over from WordPress arrive as a bare <img> followed by an
    italic caption line. Style that pairing rather than rewriting the source,
    so the Markdown stays simple for whoever edits it next. */
-.prose figure { margin: 2.5rem 0; }
+.prose figure { margin: 2rem 0; }
 
 .prose figure em,
 .prose p > img + em,
@@ -219,7 +219,7 @@ main.shell:has(.guide__rail) { width: min(100% - 2.5rem, var(--measure) + var(--
 }
 
 figure {
-  margin: 2.75rem 0;
+  margin: 2rem 0;
 }
 
 figure img {
@@ -250,6 +250,28 @@ figcaption b {
   font-size: var(--step-1);
   line-height: 1.5;
   color: var(--ink);
+}
+
+/* Page sections share one heading: a short centered rule, then the title.
+   Used on Home and About; keep new pages on this class. */
+h2.section-title {
+  font-size: var(--step-1);
+  margin: clamp(2.25rem, 6vw, 3rem) 0 0.8rem;
+}
+
+h2.section-title::before {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 1px;
+  margin: 0 auto clamp(1.5rem, 4vw, 2rem);
+  background: var(--rule);
+}
+
+/* Names inside a list of items, such as the collections. */
+.item-title {
+  font-size: 1.1rem;
+  margin: 0 0 0.35rem;
 }
 
 /* Section markers and field names. Sentence case reads as personal; wide

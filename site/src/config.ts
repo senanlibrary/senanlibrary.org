@@ -22,6 +22,13 @@ export const site = {
   analyticsToken: '',
 } as const;
 
+/** Social profiles, linked in the footer. */
+export const social = [
+  { label: 'Instagram', href: 'https://www.instagram.com/senanlibrary/' },
+  { label: 'Facebook', href: 'https://www.facebook.com/senanlibrary' },
+  { label: 'Bluesky', href: 'https://bsky.app/profile/senanlibrary.org' },
+] as const;
+
 /**
  * Subject guides. The slug matches the Markdown file in content/pages, so
  * adding a guide means adding a file and an entry here -- the navigation is
@@ -63,7 +70,6 @@ export const nav = [
       label: g.title,
     })),
   },
-  { href: '/news/', label: 'News' },
   { href: '/about/', label: 'About' },
   { href: '/visit/', label: 'Visiting' },
 ] as const;
